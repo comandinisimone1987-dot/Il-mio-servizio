@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#176b4a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Il mio servizio">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Il mio servizio</title>
+<style>
+:root{--green:#176b4a;--green2:#23865e;--ink:#17231d;--muted:#718078;--line:#e4ebe6;--bg:#f4f7f5;--card:#fff;--soft:#edf4ef;--red:#b54747;--shadow:0 8px 26px rgba(24,60,42,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 16px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:22px}
+h1{font-size:21px;margin:0;font-weight:760;letter-spacing:-.5px}.subtitle{font-size:12px;color:var(--muted);margin-top:3px}
+.year-pill{border:1px solid #dce8df;background:#fff;border-radius:30px;padding:8px 11px;color:var(--green);font-size:12px;font-weight:700}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:#e8eee9;padding:5px;border-radius:14px;margin-bottom:15px}
+.nav button{border:0;border-radius:10px;padding:11px 8px;background:transparent;color:#65736b;font-size:13px;font-weight:700}
+.nav button.active{background:#fff;color:var(--green);box-shadow:0 2px 7px #183c2a12}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:13px;box-shadow:var(--shadow)}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:750}
+.big-number{font-size:39px;font-weight:800;letter-spacing:-1.8px;color:var(--green);margin:7px 0 1px}
+.big-number small{font-size:15px;color:var(--muted);font-weight:600;letter-spacing:0}
+.progress-track{height:11px;border-radius:20px;background:#e9efeb;overflow:hidden;margin:12px 0 7px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--green),#49a878);border-radius:20px;transition:width .25s}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.muted{color:var(--muted)}.small{font-size:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+.stat{background:var(--soft);border-radius:14px;padding:12px}.stat strong{display:block;font-size:22px;margin-top:4px}.stat span{font-size:11px;color:var(--muted)}
+.status{font-size:13px;font-weight:750}.ahead{color:var(--green)}.behind{color:var(--red)}
+.chart-wrap{height:190px;margin-top:10px}.chart-wrap svg{width:100%;height:100%;overflow:visible}.chart-label{font-size:10px;fill:#78867d}
+.section-title{font-size:16px;font-weight:760;margin:0}
+.month-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.month-head button,.icon-btn{border:1px solid var(--line);background:#fff;border-radius:11px;width:36px;height:36px;color:var(--green);font-size:20px}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.weekday{text-align:center;color:var(--muted);font-size:11px;font-weight:750;padding:5px 0}
+.day{min-height:57px;border:1px solid #edf1ee;background:#f8faf8;border-radius:11px;padding:6px 3px;text-align:center;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:3px}
+.day .num{font-size:13px;font-weight:700}.day .hours{font-size:10px;font-weight:800;color:var(--green)}
+.day .study-dot{font-size:9px;color:#b07a2a}.day.has-data{background:#edf6ef;border-color:#d6e8da}.day.selected{outline:2px solid var(--green);background:#e2f1e7}
+.day.empty{visibility:hidden}.month-foot{display:flex;justify-content:space-between;margin-top:13px;padding-top:12px;border-top:1px solid var(--line);font-size:12px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:12px;color:#536259;font-weight:700;margin-bottom:6px}
+input,textarea{width:100%;border:1px solid #dce5de;background:#fbfcfb;border-radius:12px;padding:12px;color:var(--ink);outline:none}
+input:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #176b4a15}
+textarea{resize:vertical;min-height:75px}
+.field{margin:12px 0}.counter{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:12px;padding:7px;background:#fbfcfb}
+.counter button{width:34px;height:34px;border:0;border-radius:9px;background:var(--soft);color:var(--green);font-size:20px;font-weight:700}
+.counter strong{font-size:18px}
+.study-card{background:#f8faf8;border:1px solid var(--line);border-radius:14px;padding:12px;margin:9px 0}
+.primary{border:0;border-radius:13px;background:var(--green);color:white;padding:13px 16px;font-weight:750;width:100%;box-shadow:0 5px 13px #176b4a25}
+.secondary{border:1px solid #d8e5dc;border-radius:12px;background:#fff;color:var(--green);padding:10px 12px;font-weight:700}
+.danger{color:var(--red);background:#fff;border:1px solid #f0dada;border-radius:10px;padding:9px 11px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}.toolbar button{flex:1}
+.hidden{display:none!important}.hint{background:#f3f7f4;border-radius:12px;padding:11px;color:#647269;font-size:12px;line-height:1.45}
+footer{text-align:center;color:#89958d;font-size:11px;padding:10px}
+@media(min-width:600px){.app{padding-left:24px;padding-right:24px}.day{min-height:68px}.card{padding:20px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">◷</div><div><h1>Il mio servizio</h1><div class="subtitle">Il tuo registro personale</div></div></div>
+ <div class="year-pill" id="yearPill">2026–2027</div>
+</header>
+<div class="nav">
+ <button id="navHome" class="active">Riepilogo</button>
+ <button id="navCalendar">Calendario</button>
+</div>
+
+<main id="homeView">
+ <section class="card">
+  <div class="eyebrow">Ore accumulate · anno di servizio</div>
+  <div class="big-number"><span id="totalHours">0</span><small> / 600 ore</small></div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="row small"><span class="muted" id="percentText">0% dell'obiettivo</span><span class="muted" id="remainingText">600 ore rimanenti</span></div>
+  <div class="stats">
+   <div class="stat"><span>Obiettivo maturato ad oggi</span><strong id="expectedHours">150 h</strong></div>
+   <div class="stat"><span>Situazione rispetto al ritmo</span><strong id="difference" class="status ahead">+0 h</strong><span id="statusText">In linea con l'obiettivo</span></div>
+   <div class="stat"><span>Studi biblici</span><strong id="totalStudies">0</strong></div>
+   <div class="stat"><span>Giornate registrate</span><strong id="daysRecorded">0</strong></div>
+  </div>
+ </section>
+ <section class="card">
+  <div class="row"><h2 class="section-title">Andamento annuale</h2><span class="small muted">Effettivo / obiettivo</span></div>
+  <div class="chart-wrap"><svg id="progressChart" viewBox="0 0 340 190" role="img" aria-label="Grafico andamento ore"></svg></div>
+  <div class="row small muted"><span>— Ore effettive</span><span style="color:#aab5ad">··· Obiettivo</span></div>
+ </section>
+ <button class="primary" id="goCalendar">＋ Registra una giornata</button>
+</main>
+
+<main id="calendarView" class="hidden">
+ <section class="card">
+  <div class="month-head"><button id="prevMonth" aria-label="Mese precedente">‹</button><div style="text-align:center"><h2 class="section-title" id="monthTitle">Settembre 2026</h2><div class="small muted" id="monthSub">Anno di servizio</div></div><button id="nextMonth" aria-label="Mese successivo">›</button></div>
+  <div class="calendar" id="calendarGrid"></div>
+  <div class="month-foot"><span class="muted">Totale del mese</span><strong id="monthTotal">0 ore</strong></div>
+ </section>
+ <section class="card" id="editor">
+  <div class="row"><div><h2 class="section-title">Registra una giornata</h2><div class="small muted" id="selectedDateLabel"></div></div><span class="year-pill">Dettaglio</span></div>
+  <div class="field"><label for="hoursInput">Ore totali (predicazione + bonus)</label><input id="hoursInput" type="number" min="0" max="24" step="0.25" inputmode="decimal" placeholder="Es. 3,5"></div>
+  <div class="field"><label>Numero di studi biblici</label><div class="counter"><button id="minusStudies" aria-label="Diminuisci">−</button><strong id="studyCount">0</strong><button id="plusStudies" aria-label="Aumenta">＋</button></div></div>
+  <div id="studyNotes"></div>
+  <button class="primary" id="saveEntry">Salva registrazione</button>
+  <div class="row" style="margin-top:10px"><span class="small muted">Le modifiche vengono salvate su questo dispositivo.</span><button class="danger small hidden" id="deleteEntry">Elimina</button></div>
+ </section>
+ <section class="card">
+  <h2 class="section-title">Dati e sicurezza</h2>
+  <p class="small muted">Puoi esportare una copia di tutte le registrazioni per conservarla o trasferirla su un altro telefono.</p>
+  <div class="toolbar"><button class="secondary" id="exportData">Esporta backup</button><button class="secondary" id="importButton">Importa backup</button></div>
+  <input type="file" id="importFile" accept="application/json,.json" class="hidden">
+ </section>
+</main>
+<footer>Il mio servizio · Dati personali conservati sul dispositivo</footer>
+</div>
+<script>
+const STORAGE_KEY='ilMioServizio_v1';
+const START_YEAR=2026, GOAL=600, MONTHS=['Settembre','Ottobre','Novembre','Dicembre','Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto'];
+let data={};let monthIndex=0;let selectedDate='2026-09-01';let draftNotes=[];
+const $=id=>document.getElementById(id);
+function load(){try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const parsed=JSON.parse(raw);data=parsed.entries||{};}}catch(e){console.warn('Lettura dati non riuscita',e)}}
+function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify({version:1,entries:data,updatedAt:new Date().toISOString()}));}
+function key(y,m,d){return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
+function dateParts(k){const [y,m,d]=k.split('-').map(Number);return {y,m:m-1,d}}
+function monthInfo(i){return {y:START_YEAR+Math.floor((8+i)/12),m:(8+i)%12}}
+function fmt(n){return Number(n||0).toLocaleString('it-IT',{maximumFractionDigits:2})}
+function entry(k){return data[k]||{hours:0,studies:0,notes:[]}}
+function totals(){let hours=0,studies=0,days=0;for(const e of Object.values(data)){hours+=Number(e.hours)||0;studies+=Number(e.studies)||0;if(Number(e.hours)>0)days++}return {hours,studies,days}}
+function serviceElapsed(){const now=new Date(),start=new Date(START_YEAR,8,1),end=new Date(START_YEAR+1,8,1);return Math.max(0,Math.min(1,(now-start)/(end-start)))}
+function monthlyHours(i){const {y,m}=monthInfo(i);let sum=0;for(const [k,e] of Object.entries(data)){const p=dateParts(k);if(p.y===y&&p.m===m)sum+=Number(e.hours)||0}return sum}
+function cumulative(i){let s=0;for(let j=0;j<=i;j++)s+=monthlyHours(j);return s}
+function updateHome(){
+ const t=totals(),expected=GOAL*serviceElapsed(),diff=t.hours-expected,pct=Math.min(100,t.hours/GOAL*100);
+ $('totalHours').textContent=fmt(t.hours);$('progressFill').style.width=pct+'%';$('percentText').textContent=fmt(pct)+'% dell’obiettivo';$('remainingText').textContent=fmt(Math.max(0,GOAL-t.hours))+' ore rimanenti';
+ $('expectedHours').textContent=fmt(expected)+' h';$('difference').textContent=(diff>=0?'+':'')+fmt(diff)+' h';$('difference').className='status '+(diff>=0?'ahead':'behind');$('statusText').textContent=diff>=0?'In anticipo':'In ritardo';
+ $('totalStudies').textContent=t.studies;$('daysRecorded').textContent=t.days;drawChart();
+}
+function drawChart(){
+ const svg=$('progressChart'),W=340,H=190,L=31,R=8,T=10,B=28,plotW=W-L-R,plotH=H-T-B,max=650;
+ const x=i=>L+i/11*plotW,y=v=>T+plotH-(v/max)*plotH;
+ let out='';
+ [0,200,400,600].forEach(v=>{out+=`<line x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}" stroke="#e8eee9" stroke-width="1"/><text x="${L-6}" y="${y(v)+3}" text-anchor="end" class="chart-label">${v}</text>`});
+ const target=Array.from({length:12},(_,i)=>[x(i),y((i+1)*50)]),actual=Array.from({length:12},(_,i)=>[x(i),y(cumulative(i))]);
+ out+=`<polyline points="${target.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#aab5ad" stroke-width="2" stroke-dasharray="4 4"/>`;
+ out+=`<polyline points="${actual.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#23865e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+ actual.forEach(p=>{out+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.7" fill="#23865e"/>`});
+ MONTHS.forEach((m,i)=>{if(i%2===0||i===11)out+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" class="chart-label">${m.slice(0,3)}</text>`});
+ svg.innerHTML=out;
+}
+function renderCalendar(){
+ const {y,m}=monthInfo(monthIndex);$('monthTitle').textContent=MONTHS[monthIndex]+' '+y;$('monthSub').textContent='Anno di servizio '+START_YEAR+'–'+(START_YEAR+1);
+ const first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate(),grid=$('calendarGrid');grid.innerHTML='';
+ ['L','M','M','G','V','S','D'].forEach(d=>{const el=document.createElement('div');el.className='weekday';el.textContent=d;grid.append(el)});
+ for(let i=0;i<first;i++){const e=document.createElement('div');e.className='day empty';grid.append(e)}
+ for(let d=1;d<=days;d++){
+  const k=key(y,m,d),e=entry(k),btn=document.createElement('button');btn.className='day'+(Number(e.hours)>0||Number(e.studies)>0?' has-data':'')+(k===selectedDate?' selected':'');
+  btn.innerHTML=`<span class="num">${d}</span>${Number(e.hours)>0?`<span class="hours">${fmt(e.hours)}h</span>`:'<span class="hours">&nbsp;</span>'}${Number(e.studies)>0?`<span class="study-dot">● ${e.studies} studi</span>`:''}`;
+  btn.addEventListener('click',()=>selectDate(k));grid.append(btn);
+ }
+ $('monthTotal').textContent=fmt(monthlyHours(monthIndex))+' ore';
+}
+function selectDate(k){selectedDate=k;const e=entry(k);$('selectedDateLabel').textContent=new Date(k+'T12:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('hoursInput').value=e.hours||'';draftNotes=Array.from({length:e.studies||0},(_,i)=>e.notes?.[i]||'');renderNotes();$('deleteEntry').classList.toggle('hidden',!data[k]);renderCalendar()}
+function renderNotes(){
+ $('studyCount').textContent=draftNotes.length;const wrap=$('studyNotes');wrap.innerHTML='';
+ draftNotes.forEach((note,i)=>{const box=document.createElement('div');box.className='study-card';const label=document.createElement('label');label.textContent='Note studio '+(i+1);const ta=document.createElement('textarea');ta.placeholder='Annotazioni sullo studio '+(i+1)+'…';ta.value=note;ta.addEventListener('input',()=>draftNotes[i]=ta.value);box.append(label,ta);wrap.append(box)});
+}
+function showTab(tab){const home=tab==='home';$('homeView').classList.toggle('hidden',!home);$('calendarView').classList.toggle('hidden',home);$('navHome').classList.toggle('active',home);$('navCalendar').classList.toggle('active',!home);if(!home){renderCalendar();selectDate(selectedDate)}}
+function save(){
+ const raw=$('hoursInput').value.trim().replace(',','.');const h=raw===''?0:Number(raw);
+ if(!Number.isFinite(h)||h<0||h>24){alert('Inserisci un numero di ore valido, da 0 a 24.');return}
+ const old=data[selectedDate];const studies=draftNotes.length;
+ if(h===0&&studies===0){delete data[selectedDate]}else{data[selectedDate]={hours:h,studies,notes:draftNotes.slice()}}
+ persist();updateHome();renderCalendar();$('deleteEntry').classList.toggle('hidden',!data[selectedDate]);alert('Registrazione salvata!');
+}
+function changeMonth(delta){monthIndex=Math.max(0,Math.min(11,monthIndex+delta));const {y,m}=monthInfo(monthIndex);const p=dateParts(selectedDate);if(p.y!==y||p.m!==m)selectedDate=key(y,m,1);renderCalendar();selectDate(selectedDate)}
+$('navHome').onclick=()=>showTab('home');$('navCalendar').onclick=()=>showTab('calendar');$('goCalendar').onclick=()=>showTab('calendar');
+$('prevMonth').onclick=()=>changeMonth(-1);$('nextMonth').onclick=()=>changeMonth(1);
+$('plusStudies').onclick=()=>{draftNotes.push('');renderNotes()};$('minusStudies').onclick=()=>{if(draftNotes.length){draftNotes.pop();renderNotes()}};
+$('saveEntry').onclick=save;
+$('deleteEntry').onclick=()=>{if(confirm('Vuoi eliminare la registrazione di questo giorno?')){delete data[selectedDate];persist();selectDate(selectedDate);updateHome();renderCalendar()}};
+$('exportData').onclick=()=>{const blob=new Blob([JSON.stringify({version:1,entries:data,exportedAt:new Date().toISOString()},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='backup-il-mio-servizio.json';a.click();URL.revokeObjectURL(url)};
+$('importButton').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!obj.entries||typeof obj.entries!=='object')throw Error();if(!confirm('Importare il backup? Le registrazioni attuali verranno sostituite.'))return;data=obj.entries;persist();updateHome();renderCalendar();selectDate(selectedDate);alert('Backup importato!')}catch(err){alert('File di backup non valido.')}e.target.value=''};
+$('yearPill').textContent=START_YEAR+'–'+(START_YEAR+1);
+load();updateHome();selectDate(selectedDate);renderCalendar();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
