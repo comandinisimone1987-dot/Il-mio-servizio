@@ -96,11 +96,15 @@ footer{text-align:center;color:#89958d;font-size:11px;padding:10px}
  <section class="card">
   <div class="month-head"><button id="prevMonth" aria-label="Mese precedente">‹</button><div style="text-align:center"><h2 class="section-title" id="monthTitle">Settembre 2026</h2><div class="small muted" id="monthSub">Anno di servizio</div></div><button id="nextMonth" aria-label="Mese successivo">›</button></div>
   <div class="calendar" id="calendarGrid"></div>
-  <div class="month-foot"><span class="muted">Totale del mese</span><strong id="monthTotal">0 ore</strong></div>
+  <div class="month-foot"><span class="muted">Totale conteggiato del mese</span><strong id="monthTotal">0 ore</strong></div><div class="small muted" id="monthBreakdown" style="margin-top:7px;text-align:right"></div>
  </section>
  <section class="card" id="editor">
   <div class="row"><div><h2 class="section-title">Registra una giornata</h2><div class="small muted" id="selectedDateLabel"></div></div><span class="year-pill">Dettaglio</span></div>
-  <div class="field"><label for="hoursInput">Ore totali (predicazione + bonus)</label><input id="hoursInput" type="number" min="0" max="24" step="0.25" inputmode="decimal" placeholder="Es. 3,5"></div>
+  <div class="form-grid">
+   <div class="field"><label for="preachingInput">Ore di predicazione</label><input id="preachingInput" type="number" min="0" max="24" step="0.25" inputmode="decimal" placeholder="Es. 3,5"></div>
+   <div class="field"><label for="bonusInput">Ore bonus</label><input id="bonusInput" type="number" min="0" max="24" step="0.25" inputmode="decimal" placeholder="Es. 2"></div>
+  </div>
+  <div class="hint">Le ore di predicazione vengono conteggiate tutte. Le ore bonus (Betel, congresso, LDC e simili) si aggiungono fino a raggiungere 55 ore conteggiate nel mese; oltre le 55, le ore bonus in più non aumentano il totale.</div>
   <div class="field"><label>Numero di studi biblici</label><div class="counter"><button id="minusStudies" aria-label="Diminuisci">−</button><strong id="studyCount">0</strong><button id="plusStudies" aria-label="Aumenta">＋</button></div></div>
   <div id="studyNotes"></div>
   <button class="primary" id="saveEntry">Salva registrazione</button>
@@ -126,10 +130,11 @@ function key(y,m,d){return `${y}-${String(m+1).padStart(2,'0')}-${String(d).padS
 function dateParts(k){const [y,m,d]=k.split('-').map(Number);return {y,m:m-1,d}}
 function monthInfo(i){return {y:START_YEAR+Math.floor((8+i)/12),m:(8+i)%12}}
 function fmt(n){return Number(n||0).toLocaleString('it-IT',{maximumFractionDigits:2})}
-function entry(k){return data[k]||{hours:0,studies:0,notes:[]}}
-function totals(){let hours=0,studies=0,days=0;for(const e of Object.values(data)){hours+=Number(e.hours)||0;studies+=Number(e.studies)||0;if(Number(e.hours)>0)days++}return {hours,studies,days}}
+function entry(k){const e=data[k]||{};return {preaching:Number(e.preaching??e.hours??0)||0,bonus:Number(e.bonus)||0,studies:Number(e.studies)||0,notes:e.notes||[]}}
+function totals(){let hours=0,studies=0,days=0;for(let i=0;i<12;i++)hours+=monthlyHours(i);for(const e of Object.values(data)){studies+=Number(e.studies)||0;if((Number(e.preaching??e.hours)||0)+(Number(e.bonus)||0)>0)days++}return {hours,studies,days}}
 function serviceElapsed(){const now=new Date(),start=new Date(START_YEAR,8,1),end=new Date(START_YEAR+1,8,1);return Math.max(0,Math.min(1,(now-start)/(end-start)))}
-function monthlyHours(i){const {y,m}=monthInfo(i);let sum=0;for(const [k,e] of Object.entries(data)){const p=dateParts(k);if(p.y===y&&p.m===m)sum+=Number(e.hours)||0}return sum}
+function monthlyBreakdown(i){const {y,m}=monthInfo(i);let preaching=0,bonus=0;for(const [k,e] of Object.entries(data)){const p=dateParts(k);if(p.y===y&&p.m===m){preaching+=Number(e.preaching??e.hours)||0;bonus+=Number(e.bonus)||0}}const bonusCounted=Math.min(bonus,Math.max(0,55-preaching));return {preaching,bonus,bonusCounted,total:preaching+bonusCounted}}
+function monthlyHours(i){return monthlyBreakdown(i).total}
 function cumulative(i){let s=0;for(let j=0;j<=i;j++)s+=monthlyHours(j);return s}
 function updateHome(){
  const t=totals(),expected=GOAL*serviceElapsed(),diff=t.hours-expected,pct=Math.min(100,t.hours/GOAL*100);
@@ -155,23 +160,23 @@ function renderCalendar(){
  ['L','M','M','G','V','S','D'].forEach(d=>{const el=document.createElement('div');el.className='weekday';el.textContent=d;grid.append(el)});
  for(let i=0;i<first;i++){const e=document.createElement('div');e.className='day empty';grid.append(e)}
  for(let d=1;d<=days;d++){
-  const k=key(y,m,d),e=entry(k),btn=document.createElement('button');btn.className='day'+(Number(e.hours)>0||Number(e.studies)>0?' has-data':'')+(k===selectedDate?' selected':'');
-  btn.innerHTML=`<span class="num">${d}</span>${Number(e.hours)>0?`<span class="hours">${fmt(e.hours)}h</span>`:'<span class="hours">&nbsp;</span>'}${Number(e.studies)>0?`<span class="study-dot">● ${e.studies} studi</span>`:''}`;
+  const k=key(y,m,d),e=entry(k),btn=document.createElement('button');btn.className='day'+(Number(e.preaching??e.hours)>0||Number(e.bonus)>0||Number(e.studies)>0?' has-data':'')+(k===selectedDate?' selected':'');
+  const dayHours=e.preaching+e.bonus;btn.innerHTML=`<span class="num">${d}</span>${dayHours>0?`<span class="hours">${fmt(dayHours)}h</span>`:'<span class="hours">&nbsp;</span>'}${Number(e.studies)>0?`<span class="study-dot">● ${e.studies} studi</span>`:''}`;
   btn.addEventListener('click',()=>selectDate(k));grid.append(btn);
  }
- $('monthTotal').textContent=fmt(monthlyHours(monthIndex))+' ore';
+ const mb=monthlyBreakdown(monthIndex);$('monthTotal').textContent=fmt(mb.total)+' ore';$('monthBreakdown').textContent=`Predicazione ${fmt(mb.preaching)} h · Bonus conteggiati ${fmt(mb.bonusCounted)} h su ${fmt(mb.bonus)} h inseriti`;
 }
-function selectDate(k){selectedDate=k;const e=entry(k);$('selectedDateLabel').textContent=new Date(k+'T12:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('hoursInput').value=e.hours||'';draftNotes=Array.from({length:e.studies||0},(_,i)=>e.notes?.[i]||'');renderNotes();$('deleteEntry').classList.toggle('hidden',!data[k]);renderCalendar()}
+function selectDate(k){selectedDate=k;const e=entry(k);$('selectedDateLabel').textContent=new Date(k+'T12:00:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('preachingInput').value=e.preaching||'';$('bonusInput').value=e.bonus||'';draftNotes=Array.from({length:e.studies||0},(_,i)=>e.notes?.[i]||'');renderNotes();$('deleteEntry').classList.toggle('hidden',!data[k]);renderCalendar()}
 function renderNotes(){
  $('studyCount').textContent=draftNotes.length;const wrap=$('studyNotes');wrap.innerHTML='';
  draftNotes.forEach((note,i)=>{const box=document.createElement('div');box.className='study-card';const label=document.createElement('label');label.textContent='Note studio '+(i+1);const ta=document.createElement('textarea');ta.placeholder='Annotazioni sullo studio '+(i+1)+'…';ta.value=note;ta.addEventListener('input',()=>draftNotes[i]=ta.value);box.append(label,ta);wrap.append(box)});
 }
 function showTab(tab){const home=tab==='home';$('homeView').classList.toggle('hidden',!home);$('calendarView').classList.toggle('hidden',home);$('navHome').classList.toggle('active',home);$('navCalendar').classList.toggle('active',!home);if(!home){renderCalendar();selectDate(selectedDate)}}
 function save(){
- const raw=$('hoursInput').value.trim().replace(',','.');const h=raw===''?0:Number(raw);
- if(!Number.isFinite(h)||h<0||h>24){alert('Inserisci un numero di ore valido, da 0 a 24.');return}
- const old=data[selectedDate];const studies=draftNotes.length;
- if(h===0&&studies===0){delete data[selectedDate]}else{data[selectedDate]={hours:h,studies,notes:draftNotes.slice()}}
+ const readHours=id=>{const raw=$(id).value.trim().replace(',','.');return raw===''?0:Number(raw)};const preaching=readHours('preachingInput'),bonus=readHours('bonusInput');
+ if(!Number.isFinite(preaching)||!Number.isFinite(bonus)||preaching<0||bonus<0||preaching>24||bonus>24){alert('Inserisci per entrambe le voci un numero valido, da 0 a 24 ore.');return}
+ const studies=draftNotes.length;
+ if(preaching===0&&bonus===0&&studies===0){delete data[selectedDate]}else{data[selectedDate]={preaching,bonus,studies,notes:draftNotes.slice()}}
  persist();updateHome();renderCalendar();$('deleteEntry').classList.toggle('hidden',!data[selectedDate]);alert('Registrazione salvata!');
 }
 function changeMonth(delta){monthIndex=Math.max(0,Math.min(11,monthIndex+delta));const {y,m}=monthInfo(monthIndex);const p=dateParts(selectedDate);if(p.y!==y||p.m!==m)selectedDate=key(y,m,1);renderCalendar();selectDate(selectedDate)}

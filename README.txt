@@ -1,16 +1,22 @@
-# Il mio servizio
+IL MIO SERVIZIO
 
-App web installabile per registrare il servizio durante l'anno di servizio (settembre-agosto).
+Aggiornamento: ore di predicazione e ore bonus sono registrate separatamente.
+Le ore di predicazione vengono conteggiate integralmente; le ore bonus (Betel,
+congresso, LDC e simili) vengono conteggiate fino a un massimo complessivo di
+25 ore per mese. Il totale conteggiato mensile è quindi predicazione + bonus
+conteggiati, senza limite alle ore di predicazione.
 
-## Pubblicazione con GitHub Pages
-1. Crea un repository GitHub pubblico chiamato `Il-mio-servizio` (oppure un nome a tua scelta).
-2. Carica **tutti i file contenuti nello ZIP** nella cartella principale del repository.
-3. Vai in Settings → Pages.
-4. In Build and deployment scegli `Deploy from a branch`, branch `main`, folder `/ (root)`, quindi Save.
-5. Attendi la pubblicazione e apri il link `https://TUO-UTENTE.github.io/Il-mio-servizio/` in Safari.
+INSTALLAZIONE / AGGIORNAMENTO SU GITHUB PAGES
+1. Apri il repository Il-mio-servizio su GitHub.
+2. Add file > Upload files.
+3. Carica e sostituisci i file contenuti in questo archivio nella cartella
+   principale del repository (index.html, manifest.json, sw.js, icon.svg,
+   README.txt).
+4. Conferma con Commit changes. GitHub Pages si aggiornerà automaticamente.
+5. Riapri l'app dal link GitHub Pages. Se vedi ancora la vecchia versione,
+   chiudi completamente l'app e riaprila; se necessario aggiorna la pagina
+   da Safari.
 
-## Installazione su iPhone
-In Safari: Condividi → Aggiungi alla schermata Home → Aggiungi.
-
-## Dati
-Le registrazioni sono salvate localmente nel browser tramite localStorage. Usa periodicamente “Esporta backup” per conservarne una copia. I dati non vengono inviati a un server.
+I dati già presenti vengono mantenuti: le vecchie registrazioni con un unico
+campo ore vengono considerate ore di predicazione, così non si perdono.
+I dati restano nel browser/dispositivo. Esporta periodicamente un backup.
