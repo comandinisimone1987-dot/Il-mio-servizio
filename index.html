@@ -17,13 +17,13 @@
 button,input,textarea{font:inherit}button{cursor:pointer}
 .app{max-width:760px;margin:auto;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom))}
 header{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 16px}
-.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:22px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:44px;height:44px;border-radius:15px;background:linear-gradient(145deg,#176b4a,#49a878);display:grid;place-items:center;color:#fff;box-shadow:0 5px 14px #176b4a30}
 h1{font-size:21px;margin:0;font-weight:760;letter-spacing:-.5px}.subtitle{font-size:12px;color:var(--muted);margin-top:3px}
 .year-pill{border:1px solid #dce8df;background:#fff;border-radius:30px;padding:8px 11px;color:var(--green);font-size:12px;font-weight:700}
 .nav{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:#e8eee9;padding:5px;border-radius:14px;margin-bottom:15px}
 .nav button{border:0;border-radius:10px;padding:11px 8px;background:transparent;color:#65736b;font-size:13px;font-weight:700}
 .nav button.active{background:#fff;color:var(--green);box-shadow:0 2px 7px #183c2a12}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:13px;box-shadow:var(--shadow)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:17px;margin-bottom:13px;box-shadow:var(--shadow);position:relative;overflow:hidden}.hero-card:after{content:"";position:absolute;right:-18px;top:-28px;width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#dcefe2 0 34%,#edf6ef 35% 68%,transparent 69%);pointer-events:none}.hero-card>*{position:relative;z-index:1}.mini-art{position:absolute;right:13px;top:17px;width:76px;height:76px;opacity:.9;z-index:1;pointer-events:none}.section-icon{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#edf5ef;color:var(--green);margin-right:7px;vertical-align:middle}
 .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);font-weight:750}
 .big-number{font-size:39px;font-weight:800;letter-spacing:-1.8px;color:var(--green);margin:7px 0 1px}
 .big-number small{font-size:15px;color:var(--muted);font-weight:600;letter-spacing:0}
@@ -63,7 +63,7 @@ footer{text-align:center;color:#89958d;font-size:11px;padding:10px}
 <body>
 <div class="app">
 <header>
- <div class="brand"><div class="logo">◷</div><div><h1>Il mio servizio</h1><div class="subtitle">Il tuo registro personale</div></div></div>
+ <div class="brand"><div class="logo"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v9l6 3" stroke="white" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="white" stroke-width="1.7"/><path d="M5 19c2-1 3-3 3-5" stroke="#d8f3df" stroke-width="1.6" stroke-linecap="round"/></svg></div><div><h1>Il mio servizio</h1><div class="subtitle">Il tuo registro personale</div></div></div>
  <div class="year-pill" id="yearPill">2026–2027</div>
 </header>
 <div class="nav">
@@ -72,7 +72,8 @@ footer{text-align:center;color:#89958d;font-size:11px;padding:10px}
 </div>
 
 <main id="homeView">
- <section class="card">
+ <section class="card hero-card">
+  <svg class="mini-art" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M52 83V43" stroke="#3b8b60" stroke-width="3" stroke-linecap="round"/><path d="M52 58C27 58 22 39 24 25c19 0 31 10 28 33Z" fill="#b9dfc4"/><path d="M53 48C54 25 69 14 87 15c2 19-9 34-34 33Z" fill="#d5ebd9"/><path d="M52 82c-7-12-15-16-25-16" stroke="#7ab68a" stroke-width="2" stroke-linecap="round"/><circle cx="78" cy="78" r="9" fill="#f2dca6" opacity=".8"/></svg>
   <div class="eyebrow">Ore accumulate · anno di servizio</div>
   <div class="big-number"><span id="totalHours">0</span><small> / 600 ore</small></div>
   <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
@@ -85,7 +86,7 @@ footer{text-align:center;color:#89958d;font-size:11px;padding:10px}
   </div>
  </section>
  <section class="card">
-  <div class="row"><h2 class="section-title">Andamento annuale</h2><span class="small muted">Effettivo / obiettivo</span></div>
+  <div class="row"><h2 class="section-title"><span class="section-icon">↗</span>Andamento annuale</h2><span class="small muted">Effettivo / obiettivo</span></div>
   <div class="chart-wrap"><svg id="progressChart" viewBox="0 0 340 190" role="img" aria-label="Grafico andamento ore"></svg></div>
   <div class="row small muted"><span>— Ore effettive</span><span style="color:#aab5ad">··· Obiettivo</span></div>
  </section>
@@ -99,7 +100,7 @@ footer{text-align:center;color:#89958d;font-size:11px;padding:10px}
   <div class="month-foot"><span class="muted">Totale conteggiato del mese</span><strong id="monthTotal">0 ore</strong></div><div class="small muted" id="monthBreakdown" style="margin-top:7px;text-align:right"></div>
  </section>
  <section class="card" id="editor">
-  <div class="row"><div><h2 class="section-title">Registra una giornata</h2><div class="small muted" id="selectedDateLabel"></div></div><span class="year-pill">Dettaglio</span></div>
+  <div class="row"><div><h2 class="section-title"><span class="section-icon">✎</span>Registra una giornata</h2><div class="small muted" id="selectedDateLabel"></div></div><span class="year-pill">Dettaglio</span></div>
   <div class="form-grid">
    <div class="field"><label for="preachingInput">Ore di predicazione</label><input id="preachingInput" type="number" min="0" max="24" step="0.25" inputmode="decimal" placeholder="Es. 3,5"></div>
    <div class="field"><label for="bonusInput">Ore bonus</label><input id="bonusInput" type="number" min="0" max="24" step="0.25" inputmode="decimal" placeholder="Es. 2"></div>
@@ -177,7 +178,7 @@ function save(){
  if(!Number.isFinite(preaching)||!Number.isFinite(bonus)||preaching<0||bonus<0||preaching>24||bonus>24){alert('Inserisci per entrambe le voci un numero valido, da 0 a 24 ore.');return}
  const studies=draftNotes.length;
  if(preaching===0&&bonus===0&&studies===0){delete data[selectedDate]}else{data[selectedDate]={preaching,bonus,studies,notes:draftNotes.slice()}}
- persist();updateHome();renderCalendar();$('deleteEntry').classList.toggle('hidden',!data[selectedDate]);alert('Registrazione salvata!');
+ persist();updateHome();renderCalendar();$('deleteEntry').classList.toggle('hidden',!data[selectedDate]);
 }
 function changeMonth(delta){monthIndex=Math.max(0,Math.min(11,monthIndex+delta));const {y,m}=monthInfo(monthIndex);const p=dateParts(selectedDate);if(p.y!==y||p.m!==m)selectedDate=key(y,m,1);renderCalendar();selectDate(selectedDate)}
 $('navHome').onclick=()=>showTab('home');$('navCalendar').onclick=()=>showTab('calendar');$('goCalendar').onclick=()=>showTab('calendar');
@@ -189,7 +190,12 @@ $('exportData').onclick=()=>{const blob=new Blob([JSON.stringify({version:1,entr
 $('importButton').onclick=()=>$('importFile').click();
 $('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await f.text());if(!obj.entries||typeof obj.entries!=='object')throw Error();if(!confirm('Importare il backup? Le registrazioni attuali verranno sostituite.'))return;data=obj.entries;persist();updateHome();renderCalendar();selectDate(selectedDate);alert('Backup importato!')}catch(err){alert('File di backup non valido.')}e.target.value=''};
 $('yearPill').textContent=START_YEAR+'–'+(START_YEAR+1);
-load();updateHome();selectDate(selectedDate);renderCalendar();
+load();
+const today=new Date(), serviceStart=new Date(START_YEAR,8,1), serviceEnd=new Date(START_YEAR+1,8,1);
+if(today>=serviceStart && today<serviceEnd){monthIndex=(today.getFullYear()-START_YEAR)*12+today.getMonth()-8;selectedDate=key(today.getFullYear(),today.getMonth(),today.getDate());}
+else if(today<serviceStart){monthIndex=0;selectedDate=key(START_YEAR,8,1);}
+else{monthIndex=11;selectedDate=key(START_YEAR+1,7,31);}
+updateHome();selectDate(selectedDate);renderCalendar();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>
